@@ -1,3 +1,7 @@
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
+
 const books=[
 {id:'wimpy',title:'Diary of a Wimpy Kid',author:'Jeff Kinney',genre:'Funny',category:'funny',rating:4.8,emoji:'😎',wash:'#f8d9be',cover:'linear-gradient(145deg,#f7cf64,#ed9a76)',review:'A hilarious peek into Greg’s very ordinary, very chaotic middle school life. The doodles make every page feel like his actual diary. Taqi says: “I laughed out loud more than once!”',series:['Rodrick Rules','The Last Straw','Dog Days']},
 {id:'percy',title:'Percy Jackson',author:'Rick Riordan',genre:'Fantasy',category:'fantasy',rating:4.9,emoji:'🔱',wash:'#cfeced',cover:'linear-gradient(145deg,#37a0b3,#164e7a)',review:'Greek mythology, a brave kid, and a quest that goes wildly sideways. Fast, funny, and full of “just one more chapter” energy. Taqi says: “Percy feels like a friend you want on your team.”',series:['The Sea of Monsters','The Titan’s Curse','The Battle of the Labyrinth']},
@@ -25,3 +29,42 @@ document.querySelector('#modalContent').addEventListener('click',e=>{const star=
 document.querySelector('#filterButton').addEventListener('click',()=>document.querySelector('#filterChips').scrollIntoView({behavior:'smooth',block:'center'}));render();renderPicks();
 
 let audioContext;function playMagicChime(){try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();const now=audioContext.currentTime;[660,880,1108].forEach((freq,i)=>{const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now+i*.09);gain.gain.exponentialRampToValueAtTime(.055,now+i*.09+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.09+.42);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now+i*.09);osc.stop(now+i*.09+.45)})}catch{}}const openBookWithChime=openBook;openBook=function(id){playMagicChime();openBookWithChime(id)};
+
+const signInButton=document.querySelector('#googleSignIn');
+const userMenu=document.querySelector('#userMenu');
+const authButtonLabel=document.querySelector('#authButtonLabel');
+if(isFirebaseConfigured){
+  const firebaseApp=initializeApp(firebaseConfig);
+  const auth=getAuth(firebaseApp);
+  const provider=new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  onAuthStateChanged(auth,user=>{
+    signInButton.hidden=!!user;
+    userMenu.hidden=!user;
+    if(user){
+      document.querySelector('#userName').textContent=user.displayName||user.email||'Reader';
+      const photo=document.querySelector('#userPhoto');
+      if(user.photoURL){photo.src=user.photoURL;photo.hidden=false}else photo.hidden=true;
+    }
+  });
+  signInButton.addEventListener('click',async()=>{
+    signInButton.disabled=true;
+    authButtonLabel.textContent='Opening Google…';
+    try{await signInWithPopup(auth,provider)}
+    catch(error){
+      const messages={
+        'auth/popup-closed-by-user':'Google sign-in was closed before it finished.',
+        'auth/popup-blocked':'Your browser blocked the sign-in popup. Allow popups for this site and try again.',
+        'auth/unauthorized-domain':'Add this website domain to Firebase Authentication’s authorized domains.',
+        'auth/operation-not-allowed':'Enable Google as a sign-in provider in Firebase Authentication.'
+      };
+      notify(messages[error.code]||'Google sign-in could not finish. Please try again.');
+    }finally{signInButton.disabled=false;authButtonLabel.textContent='Sign in with Google'}
+  });
+  document.querySelector('#signOut').addEventListener('click',async()=>{
+    try{await signOut(auth);notify('You’re signed out.')}
+    catch{notify('Could not sign out. Please try again.')}
+  });
+}else{
+  signInButton.addEventListener('click',()=>notify('Add your Firebase web app config to firebase-config.js to enable Google sign-in.'));
+}

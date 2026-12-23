@@ -16,6 +16,8 @@
       <a class="brand" href="#home" aria-label="Taqi's Book Nook home"><span class="brand-mark">✦</span><span>taqi’s <b>book nook</b></span></a>
       <nav class="main-nav" aria-label="Main navigation"><a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#shelf">My shelf</a><a class="nav-link" href="#top-picks">Top picks</a></nav>
       <button class="favorite-nav" id="favoritesToggle" aria-pressed="false"><span>♡</span> <span class="favorite-label">My favorites</span><span class="fav-count" id="favCount">0</span></button>
+      <button class="google-signin" id="googleSignIn" type="button"><span class="google-g">G</span><span id="authButtonLabel">Sign in with Google</span></button>
+      <div class="user-menu" id="userMenu" hidden><img id="userPhoto" alt="" /><span id="userName"></span><button id="signOut" type="button">Sign out</button></div>
       <button class="menu-button" aria-label="Open navigation">☰</button>
     </header>
 
@@ -54,6 +56,6 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
   <div class="modal-backdrop" id="modalBackdrop" hidden><div class="book-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></div></div>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
