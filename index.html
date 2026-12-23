@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f6ff" />
+  <title>Taqi’s Book Nook — stories worth sharing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Taqi's Book Nook home"><span class="brand-mark">✦</span><span>taqi’s <b>book nook</b></span></a>
+      <nav class="main-nav" aria-label="Main navigation"><a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#shelf">My shelf</a><a class="nav-link" href="#top-picks">Top picks</a></nav>
+      <button class="favorite-nav" id="favoritesToggle" aria-pressed="false"><span>♡</span> <span class="favorite-label">My favorites</span><span class="fav-count" id="favCount">0</span></button>
+      <button class="menu-button" aria-label="Open navigation">☰</button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-wash wash-one"></div><div class="hero-wash wash-two"></div>
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="sparkle">✦</span> A little nook for big imaginations</span>
+          <h1>Stories that<br/>make you <em>feel</em> ✨</h1>
+          <p>Hi, I’m Taqi! Come find your next can’t-put-it-down read. These are the books I love, the worlds I got lost in, and the stories I think you’ll love too.</p>
+          <div class="hero-actions"><a class="primary-button" href="#shelf">Explore my shelf <span>↗</span></a><span class="reader-note"><span class="note-stars">★★★★★</span> Handpicked with heart</span></div>
+          <div class="hero-doodles"><span>✧</span><span>☁</span><span>♫</span><span>✦</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <span class="float-star star-a">✦</span><span class="float-star star-b">✧</span><span class="float-star star-c">✦</span>
+          <div class="speech-bubble">Hey, bookworm!<span>☻</span></div>
+          <div class="avatar-frame"><img src="public/taqi-reader.jpeg" alt="Cartoon Taqi holding an open storybook" /></div>
+          <div class="hero-caption"><span class="caption-icon">📚</span><span><b>Taqi’s reading corner</b><small>Currently dreaming in chapters</small></span><span class="caption-heart">♥</span></div>
+        </div>
+        <a class="scroll-cue" href="#shelf"><span>↓</span> GOOD STORIES THIS WAY</a>
+      </section>
+
+      <section class="shelf-section" id="shelf">
+        <div class="section-heading"><div><span class="eyebrow">THE BOOKSHELF</span><h2>Pick your next <em>adventure</em></h2><p>Tap a book to peek inside. Every shelf starts with one good story.</p></div><div class="shelf-controls"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Find a story..." aria-label="Search books" /></label><button class="filter-button" id="filterButton">☷ <span>All stories</span></button></div></div>
+        <div class="filter-chips" id="filterChips"><button class="chip selected" data-filter="all">Everything <span>✦</span></button><button class="chip" data-filter="fantasy">Fantasy</button><button class="chip" data-filter="funny">Funny</button><button class="chip" data-filter="mystery">Mystery</button><button class="chip" data-filter="adventure">Adventure</button></div>
+        <div class="book-grid" id="bookGrid"></div>
+        <div class="empty-state" id="emptyState" hidden><span>🔎</span><h3>No stories found</h3><p>Try another search or genre.</p></div>
+      </section>
+
+      <section class="top-picks" id="top-picks"><div class="picks-copy"><span class="eyebrow">THE NOOK COMMUNITY</span><h2>Books readers<br/>can’t stop <em>talking about</em></h2><p>A few much-loved picks from the bookworm crowd, plus what I thought after the last page.</p><a class="text-link" href="#shelf">See what Taqi recommends <span>→</span></a></div><div class="picks-card"><div class="picks-header"><span>✧</span><div><b>The bookworm top 5</b><small>Reader favorites this month</small></div><span class="community-pill">COMMUNITY</span></div><div class="pick-list" id="pickList"></div><div class="picks-foot"><span>Made by readers, for readers</span><span>♥ &nbsp;read together</span></div></div><div class="picks-blob"></div></section>
+
+      <section class="quote-banner"><span class="quote-mark">“</span><p>One more chapter.<br/><em>Okay, maybe three.</em></p><div class="quote-book">📖</div><span class="quote-sparkle">✧</span></section>
+    </main>
+    <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">✦</span><span>taqi’s <b>book nook</b></span></a><span>A cozy corner for curious readers <span class="footer-heart">♥</span></span><a href="#home" class="back-top">Back to top ↑</a></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><div class="book-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
