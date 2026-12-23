@@ -52,11 +52,14 @@ if(isFirebaseConfigured){
     authButtonLabel.textContent='Opening Google…';
     try{await signInWithPopup(auth,provider)}
     catch(error){
+      console.error('Firebase Google sign-in failed:',error.code,error.message);
       const messages={
         'auth/popup-closed-by-user':'Google sign-in was closed before it finished.',
         'auth/popup-blocked':'Your browser blocked the sign-in popup. Allow popups for this site and try again.',
         'auth/unauthorized-domain':'Add this website domain to Firebase Authentication’s authorized domains.',
-        'auth/operation-not-allowed':'Enable Google as a sign-in provider in Firebase Authentication.'
+        'auth/operation-not-allowed':'Enable Google as a sign-in provider in Firebase Authentication.',
+        'auth/network-request-failed':'Firebase could not reach Google sign-in. Check your connection and try again.',
+        'auth/cancelled-popup-request':'A Google sign-in popup is already open. Finish it or close it, then try again.'
       };
       notify(messages[error.code]||'Google sign-in could not finish. Please try again.');
     }finally{signInButton.disabled=false;authButtonLabel.textContent='Sign in with Google'}

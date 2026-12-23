@@ -11,3 +11,9 @@ The sign-in button uses Firebase Authentication's Google provider with the modul
 When Firebase config is filled in, the header button opens Google sign-in. The header then shows the signed-in user's name and profile photo, with a sign-out button. If the config is still a placeholder, the button explains how to enable it.
 
 Firebase's Google provider setup is documented in [Authenticate Using Google with JavaScript](https://firebase.google.com/docs/auth/web/google-signin).
+
+## GitHub Pages
+
+If the site is published at `username.github.io/repository-name/`, add `username.github.io` under **Firebase Console → Authentication → Settings → Authorized domains**. Add only the hostname, without `https://` or the repository path. For a custom domain, add that hostname too. The domain must be authorized before Google sign-in can complete.
+
+If the popup still fails, check the browser console for the Firebase error code. `auth/unauthorized-domain` means the deployed hostname is missing from Authorized domains; `auth/operation-not-allowed` means the Google provider is not enabled. Allow popups for the site if the browser blocks the sign-in window.
